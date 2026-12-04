@@ -92,7 +92,7 @@ Antes de criar qualquer um destes, abra a pagina oficial da versao instalada e u
 - Agendamento: PHP https://laravel.com/php/docs/scheduling; Go https://laravel.com/go/docs/scheduling; Rust https://laravel.com/rust/docs/scheduling
 - Testes: PHP https://laravel.com/php/docs/testing; Go https://laravel.com/go/docs/testing; Rust https://laravel.com/rust/docs/testing
 - Criptografia e hash de senha (nunca a mao): PHP https://laravel.com/php/docs/encryption e https://laravel.com/php/docs/hashing; Go https://laravel.com/go/docs/encryption e https://laravel.com/go/docs/hashing; Rust https://laravel.com/rust/docs/encryption e https://laravel.com/rust/docs/hashing
-- Sessao: Go https://laravel.com/go/docs/session; Rust https://laravel.com/rust/docs/session; em PHP a sessao vem do pacote de autenticacao acima.
+- Sessao: PHP https://laravel.com/php/docs/session; Go https://laravel.com/go/docs/session; Rust https://laravel.com/rust/docs/session
 - Formatacao de codigo, so PHP: https://laravel.com/php/docs/pint
 
 Lacuna que a pagina oficial nao cobre: explique a lacuna ao usuario, peca confirmacao e registre em `docs/DECISIONS.md`, como manda o `AGENTS.md`.
@@ -113,7 +113,7 @@ Para `docs/STACK.md`, uma linha por item: tecnologia, versao instalada, papel, l
 Para `docs/QUALITY.md`, em "Testes E Validacao", um comando unico que o agente roda antes de dizer que terminou:
 
 - PHP: testes `php artisan test`; formato `./vendor/bin/pint --test` (Pint); analise estatica com PHPStan ou Larastan, se o projeto adotar; auditoria de dependencias `composer audit`.
-- Go: testes `go test ./...`; formato `gofmt -l .`; analise `go vet ./...`; auditoria `govulncheck ./...` (ferramenta oficial do projeto Go; confira a instalacao na documentacao dela).
+- Go: testes `go test ./...`; formato `test -z "$(gofmt -l .)"` (o `gofmt -l` sozinho sai 0 mesmo listando arquivos fora do formato); analise `go vet ./...`; auditoria `govulncheck ./...` (ferramenta oficial do projeto Go; confira a instalacao na documentacao dela).
 - Rust: testes `cargo test`; formato `cargo fmt --check`; analise `cargo clippy --all-targets`; auditoria de dependencias com `cargo audit` ou `cargo deny`, o que o projeto adotar.
 - Frontend (Go e Rust trazem `npm run types:check` e `npm run check`): inclua se o projeto tiver frontend.
 

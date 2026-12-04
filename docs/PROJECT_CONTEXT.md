@@ -16,7 +16,7 @@ Manter a estrutura Markdown multiagente (AGENTS.md + pontes + memoria em `docs/`
 - Estrutura v1 validada por tri-consenso (Claude + Gemini + Codex) em 2026-04-25.
 - Skill empacotada no Agent Skills Open Standard e instalada nas tres ferramentas em 2026-05-26.
 - v2 desenvolvida em 2026-08-20, inspirada na analise da metodologia specsfy: entrevista numerada, regra "Nunca Inferir", IDs T-NNN, blocos gerenciados com versao, validador Python, modulo opcional de specs e proibicao de travessao.
-- Skill em 2.16.0 (2026-12-04, no branch `room/pesquisar-laravel-rust-e-go-zhuz`, ainda sem PR, tag e Release; a ultima publicada e a 2.15.0), com analise de stack opcional (`references/stack.md` e `references/frameworks/`, spec 0009) e adaptador Cloudroom para o loop (2.15.0). Publicada como Release no GitHub a cada versao desde a 2.12.0. A camada GitHub do repositorio (CI, tags e releases, rulesets de `main`, arquivos de comunidade, README em ingles), adotada em 2026-10-20, virou o modulo opcional `github` da skill (spec 0007), ativo nesta raiz.
+- Skill em 2.16.0 (2026-12-04, no branch `room/pesquisar-laravel-rust-e-go-zhuz`, ainda sem PR, tag e Release; a ultima publicada e a 2.15.0), com decisao de stack no scaffold (`references/stack.md` e `references/frameworks/`, Laravel Rust e Go, spec 0009) e adaptador Cloudroom para o loop (2.15.0). Publicada como Release no GitHub a cada versao desde a 2.12.0. A camada GitHub do repositorio (CI, tags e releases, rulesets de `main`, arquivos de comunidade, README em ingles), adotada em 2026-10-20, virou o modulo opcional `github` da skill (spec 0007), ativo nesta raiz.
 
 ## Preferencias
 

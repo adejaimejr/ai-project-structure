@@ -196,14 +196,16 @@ copia a camada GitHub de `assets/github/` (comunidade em `docs/`, templates de i
 Nunca ativa sem resposta explicita e nunca roda `gh`: o passo a passo, o checklist de
 configuracao do repositorio e o fluxo de versao estao em `references/github.md`.
 
-## Analise de stack (opcional)
+## Decisao de stack
 
-Responda "sim" na pergunta 6 do scaffold ou peca "analisa a stack" em projeto existente. A skill
-conversa com voce, avalia a stack com criterios explicitos e registra a decisao em `docs/DECISIONS.md`,
-`docs/STACK.md` e `docs/QUALITY.md`, sempre com um comando de teste real. Laravel e o candidato
-principal para app web e API; o roteiro esta em `references/stack.md` e cada framework suportado e um
-arquivo de `references/frameworks/` (formato em `references/frameworks/README.md`). Nao e modulo ativo e nao
-instala nada sem o seu sim.
+No scaffold a pergunta 6 conduz uma decisao de stack, sempre: voce e a skill decidem juntos usar framework ou
+nao, qual framework (se houver mais de um), qual variante ou linguagem, ou "nenhum framework", que tambem e
+decisao. "Avançar" adia e vira tarefa em `TASKS.md`; a skill nunca decide sozinha. Em projeto existente, peca
+"analisa a stack". A decisao fica em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, sempre com um
+comando de teste real. Laravel e o candidato para app web, API e app com backend, com Laravel Rust como
+prioridade e Laravel Go quando os criterios apontam; o roteiro esta em `references/stack.md` e cada framework
+suportado e um arquivo de `references/frameworks/` (formato de oito secoes em `references/frameworks/README.md`).
+Nao e modulo ativo e nao instala nada sem o seu sim.
 
 ## Versionamento
 

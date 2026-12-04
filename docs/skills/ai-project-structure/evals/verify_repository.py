@@ -834,7 +834,7 @@ def verificar_evals_json(res, verbose=False):
     res.check(not problemas, f"{len(evals)} evals coerentes", "; ".join(problemas))
 
 
-# Formato fixo de um arquivo de references/frameworks/ (spec 0009, DEC-002): sete secoes, na ordem.
+# Formato fixo de um arquivo de references/frameworks/ (spec 0009, DEC-002): oito secoes, na ordem.
 FRAMEWORK_SECOES = [
     "Quando Serve",
     "Links Oficiais",
@@ -843,11 +843,12 @@ FRAMEWORK_SECOES = [
     "Guias E Skills Oficiais",
     "Linhas Para STACK.md E QUALITY.md",
     "Escolha Entre Variantes",
+    "Ecossistema",
 ]
 
 
 def verificar_frameworks(res, verbose=False):
-    """Cada arquivo de references/frameworks/ (fora o README) tem as sete secoes na ordem, so links
+    """Cada arquivo de references/frameworks/ (fora o README) tem as oito secoes na ordem, so links
     https e nenhum caractere fora do ASCII; o README e o `stack.md` existem e citam a pasta."""
     pasta = SKILL / "references" / "frameworks"
     arquivos = sorted(p for p in pasta.glob("*.md") if p.name != "README.md")
@@ -857,7 +858,7 @@ def verificar_frameworks(res, verbose=False):
     for arq in arquivos:
         texto = read(arq)
         titulos = re.findall(r"^## (.+?)\s*$", texto, re.MULTILINE)
-        res.check(titulos == FRAMEWORK_SECOES, f"frameworks/{arq.name}: as sete secoes do formato, na ordem",
+        res.check(titulos == FRAMEWORK_SECOES, f"frameworks/{arq.name}: as oito secoes do formato, na ordem",
                   ", ".join(titulos))
         res.check(not re.search(r"(?<![\w/])http://", texto) and texto.isascii(),
                   f"frameworks/{arq.name}: so links https e so ASCII")

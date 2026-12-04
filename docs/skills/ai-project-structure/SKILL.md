@@ -15,7 +15,7 @@ A estrutura tem como nucleo:
 - modulo opcional de specs (`docs/specs/`) para trabalho tamanho-feature;
 - modulo opcional de loop, que executa uma tarefa verificavel sem supervisao. Nunca entra no scaffold e so pode ser ativado em projeto que ja tem comando real em "Testes E Validacao" de `QUALITY.md`;
 - modulo opcional `github`, que entrega a camada GitHub do repositorio (arquivos de comunidade, templates de issue e PR, `dependabot.yml`, `ci.yml`). So entra com resposta explicita na pergunta 5; com ele ativo, a raiz minima admite tambem `.github/` e dotfiles de configuracao (como `.gitattributes`);
-- analise de stack opcional (`references/stack.md`), que conversa com o usuario, recomenda uma stack com criterios explicitos e registra a decisao, com Laravel como candidato principal para app web e API (`references/frameworks/laravel.md`). So entra com resposta explicita na pergunta 6 ou a pedido ("analisa a stack"); nunca e modulo ativo nem regra de `AGENTS.md`.
+- decisao de stack (`references/stack.md`): no scaffold e a pergunta 6, e o agente e o usuario chegam juntos a uma decisao registrada, nesta ordem: usar framework ou nao; qual framework, se houver mais de um em `references/frameworks/`; qual variante ou linguagem; ou "nenhum framework" (decisao valida). Laravel (`references/frameworks/laravel.md`), com Laravel Rust como prioridade e Laravel Go quando os criterios apontam, e o candidato para app web, API e app com backend. "Avançar" adia e vira pendencia em `TASKS.md`; o agente nunca decide sozinho. Em projeto existente, entra a pedido ("analisa a stack"); nunca e modulo ativo nem regra de `AGENTS.md`.
 
 A partir da versao 2.2.0 a estrutura tambem cobra que o trabalho seja verificavel:
 
@@ -80,14 +80,15 @@ O usuario pode responder tudo de uma vez (ex: "1: minha-loja; 2: loja de camiset
    2. Sim, em ingles (en) - comunidade, templates, dependabot e ci.yml em ingles
    3. Sim, em portugues (pt-BR) - os mesmos arquivos em portugues
 
-**6. Analisar a stack do projeto?** (conversa curta para recomendar a stack e registrar a decisao)
-   1. Nao - da para pedir depois ("analisa a stack")
-   2. Sim - segue references/stack.md depois de criar a estrutura
+**6. Qual a decisao de stack do projeto?** (voce e o agente decidem juntos, nesta ordem: usar framework ou nao; qual framework, se houver mais de um; qual variante ou linguagem; ou "nenhum framework", que tambem e decisao)
+   1. Decidir agora, conversando - segue references/stack.md depois de criar a estrutura
+   2. Ja decidi - escrever a stack (framework e variante, ou "nenhum framework")
+   3. Avançar - adia: cria a tarefa "Decidir a stack do projeto" em TASKS.md
 ```
 
 Sem preferencia clara nas perguntas 3, 4 e 5, sugira as opcoes marcadas como recomendadas. Na pergunta 5, "Avançar" ou silencio contam como nao responder: o modulo `github` nao ativa sem resposta explicita, e a lingua nunca e escolhida por inferencia.
 
-Pergunta 6: recomende "Sim" **so** quando o projeto ainda nao tem stack definida ou e app web; nos demais casos (CLI, biblioteca, docs, script, ou stack ja decidida) recomende "Nao". "Avançar" ou silencio contam como nao responder: a analise nao ativa. Se o pedido inicial ja disse a stack, nao a repita.
+Pergunta 6: recomende "1" (decidir agora). Projeto que e CLI, biblioteca, docs ou script termina a conversa depressa em "nenhum framework", que conta como decisao registrada. "Avançar" ou silencio **adiam**: viram a tarefa "Decidir a stack do projeto" em `TASKS.md` e o agente nunca decide por inferencia nem escolhe stack sozinho. Se o pedido inicial ja disse a stack, nao a repita: registre-a como resposta "2".
 
 Nao pergunte sobre git. **Nao inicialize repositorio git** a menos que o usuario peca explicitamente.
 
@@ -196,16 +197,16 @@ O template termina no fim do bloco cercado de "Modelo Para Nova Sessao". Insira 
 
 Use a data de hoje no formato AAAA-MM-DD.
 
-### 6b. Analise de stack (so se a pergunta 6 foi respondida "sim")
+### 6b. Decisao de stack (sempre, no scaffold)
 
-Depois da entrada em `SESSION.md`, siga `references/stack.md`. A analise preenche `docs/STACK.md` (crie do template se a estrutura foi minimal), `docs/QUALITY.md` e `docs/DECISIONS.md`, e acrescenta uma linha em "Decisoes Tomadas" da entrada de `SESSION.md`. Sem "sim" explicito, pule este passo.
+Depois da entrada em `SESSION.md`, siga `references/stack.md` e conduza os quatro degraus com o usuario (usar framework ou nao; qual framework; qual variante; ou "nenhum framework"). Resposta "2" na pergunta 6: registre o que o usuario disse e siga o passo 6 de `stack.md` (decisao, `STACK.md`, comando de teste real). A decisao preenche `docs/STACK.md` (crie do template se a estrutura foi minimal), `docs/QUALITY.md` e `docs/DECISIONS.md`, e acrescenta uma linha em "Decisoes Tomadas" da entrada de `SESSION.md`. Resposta "Avançar" ou silencio: nao decida; crie a tarefa "Decidir a stack do projeto" em `docs/TASKS.md` e siga.
 
 ### 7. Reporte ao usuario
 
 No final, liste de forma curta:
 
 - caminho absoluto do destino;
-- nivel escolhido (completa ou minimal), se o modulo de specs foi ativado, se o modulo `github` foi ativado (e em que lingua) e se a analise de stack foi pedida (e a decisao que saiu dela);
+- nivel escolhido (completa ou minimal), se o modulo de specs foi ativado, se o modulo `github` foi ativado (e em que lingua) e a decisao de stack (o que ficou decidido, inclusive "nenhum framework", ou a tarefa de pendencia se foi adiada);
 - versao da estrutura: 2.16.0;
 - arquivos criados (em arvore);
 - proximo passo sugerido: preencher os demais campos de `PROJECT_CONTEXT.md` e adicionar tarefas iniciais em `TASKS.md`;
@@ -279,7 +280,7 @@ Limites, ditos sempre que couber: a varredura de segredo tem falso negativo, nao
 
 ## Analisar A Stack
 
-Quando o usuario pedir ("analisa a stack", "qual stack usar", "vale usar Laravel aqui?"), ou responder "sim" na pergunta 6, siga `references/stack.md`. Fluxo curto: perguntas numeradas do que falta (regra "Nunca Inferir"); triagem (Laravel e o candidato principal para app web e API, "nao se aplica" para CLI, biblioteca, docs e script, e projeto existente em outra stack nao migra por padrao); avaliacao com criterios explicitos; recomendacao com o porque, em que a decisao e do usuario; e registro em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, **sempre com um comando de teste real e tarefas com `(verifica: ...)`**. Os frameworks suportados sao os arquivos de `references/frameworks/`; stack sem arquivo ali segue o caminho generico. **Nunca rode sem pedido ou resposta explicita**, e nao instale nada sem o sim do usuario.
+Rota para projeto existente, e tambem o passo 6b do scaffold. Quando o usuario pedir ("analisa a stack", "qual stack usar", "vale usar Laravel aqui?"), ou responder "1" ou "2" na pergunta 6, siga `references/stack.md`. Fluxo curto: perguntas numeradas do que falta (regra "Nunca Inferir"); decisao em quatro degraus (usar framework ou nao; qual framework; qual variante; ou "nenhum framework"); avaliacao com criterios explicitos; recomendacao com o porque, em que a decisao e do usuario (para app web, API ou app com backend, a recomendacao inicial e Laravel Rust, e Laravel Go entra quando os criterios apontam; CLI, biblioteca, docs e script recebem "nenhum framework", e projeto existente em outra stack nao migra por padrao); e registro em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, **sempre com um comando de teste real e tarefas com `(verifica: ...)`**. Os frameworks suportados sao os arquivos de `references/frameworks/`; stack sem arquivo ali segue o caminho generico. **Nunca decida pelo usuario**: "Avançar" vira pendencia em `TASKS.md`. Nao instale nada sem o sim do usuario.
 
 ## Ativar O Modulo De Loop
 

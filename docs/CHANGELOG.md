@@ -2,6 +2,10 @@
 
 Historico de mudancas relevantes.
 
+## 2026-12-04 (revisao da skill 2.16.0, ainda nao lancada: decisao de stack no scaffold, Laravel Rust e Go, spec 0009, T-117)
+
+- A pergunta 6 vira a decisao de stack e deixa de ser opcional: usar framework ou nao, qual framework, qual variante, ou "nenhum framework"; "Avançar" vira tarefa e nunca autoriza o agente a decidir. Laravel PHP sai da skill; Laravel Rust e a prioridade e Laravel Go entra pelos criterios. `references/frameworks/` passa a oito secoes (`## Ecossistema`), `laravel.md` ganha ecossistema, armadilhas conhecidas dos pilotos e o aviso do token de API, e `stack.md` ganha as regras "teste verde nao basta" e ler a documentacao instalada antes de codar. Portoes T-112 e T-113 ajustados, `portao_t117.py` novo. DEC-011 a DEC-018 na spec 0009. Sem PR, tag nem Release.
+
 ## 2026-12-04 (skill 2.16.0: analise de stack opcional e regra de reaproveitar antes de criar, spec 0009)
 
 - Consenso de Laravel (quatro modelos, voto 4 a 0 por nao tornar Laravel padrao) `resolvido` com a decisao do usuario: analise de stack opcional, caso a caso. Spec 0009 (T-112 a T-115): pergunta 6 e rota "analisa a stack" no `SKILL.md`, `references/stack.md`, `references/frameworks/` (formato fixo e `laravel.md` com links oficiais de PHP, Go e Rust conferidos) e tres linhas novas em "Como Trabalhar" do bloco core. Bump 2.16.0 (marcadores em v2.16.0, raiz inclusive), etapa `verificar_frameworks` e evals 15 e 16.

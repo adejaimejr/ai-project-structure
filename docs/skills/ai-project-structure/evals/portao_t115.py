@@ -29,15 +29,16 @@ def main():
           and "0009" in corpo and "(A preencher" not in corpo.split("### Decisao Para Registrar")[-1],
           "1. consenso de Laravel resolvido, com a decisao do usuario e a spec 0009")
     dec = ler(ROOT / "docs" / "DECISIONS.md")
-    d = re.search(r"^## 2026-12-04 - .*?(?=^## |\Z)", dec, re.M | re.S)
-    dn = norm(d.group(0)) if d else ""
-    check("laravel" in dn and "opcional" in dn and "0009" in dn and "references/frameworks/" in dn and "beta" in dn,
+    # a revisao da T-117 acrescentou uma entrada acima da original: basta uma entrada de 2026-12-04 com a decisao
+    entradas = [norm(m.group(0)) for m in re.finditer(r"^## 2026-12-04 - .*?(?=^## |\Z)", dec, re.M | re.S)]
+    check(any("laravel" in dn and "opcional" in dn and "0009" in dn and "references/frameworks/" in dn and "beta" in dn for dn in entradas),
           "2. DECISIONS.md com a decisao de 2026-12-04 (opcional, spec 0009, frameworks/, ajuste sobre beta)")
     ses = ler(ROOT / "docs" / "SESSION.md")
     check(re.search(r"^## 2026-12-04 - ", ses, re.M) and "0009" in ses.split("## 2026-12-04 - ", 1)[-1][:6000],
           "3. SESSION.md com a sessao de 2026-12-04 sobre a spec 0009")
     ch = ler(ROOT / "docs" / "CHANGELOG.md")
-    check("2.16.0" in ch.split("\n## ", 2)[1] and "analise de stack" in norm(ch.split("\n## ", 2)[1]),
+    recentes = norm(" ".join(ch.split("\n## ", 3)[1:3]))  # a revisao da T-117 acrescentou uma secao acima da original
+    check("2.16.0" in recentes and "analise de stack" in recentes,
           "4. CHANGELOG da raiz registra a skill 2.16.0 e a analise de stack")
     spec = ler(ROOT / "docs" / "specs" / "0009-analise-de-stack.md")
     ev = spec.split("## Evidencia De Conclusao", 1)[-1]

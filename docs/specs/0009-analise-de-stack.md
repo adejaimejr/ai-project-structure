@@ -1,6 +1,6 @@
 # Spec 0009 - Decisao de stack no scaffold, com Laravel Rust e Go como candidatos
 
-**Status:** Em andamento
+**Status:** Concluida
 **Nota de status:** T-112 a T-115 concluidas em 2026-12-04; em 2026-12-04 o usuario revisou a spec (DEC-011 a DEC-018: Laravel PHP sai, a decisao de stack deixa de ser opcional, Laravel Rust e prioridade, ecossistema, token de API, armadilhas, prova real) e a T-117 refaz os textos e portoes. Falta T-116 (PR, tag e Release; nada foi publicado e a skill continua em 2.16.0, nao lancada). `Concluida` fica para o usuario, como na spec 0008.
 **Criada em:** 2026-12-04
 **Esforco:** M, porque sao dois arquivos de referencia novos, uma pergunta na entrevista, uma regra no bloco core, bump e portoes; nenhum script, instalador ou dependencia.
@@ -82,4 +82,4 @@ Julgados na mao:
 ## Evidencia De Conclusao
 
 - Verificacao: `python3 docs/skills/ai-project-structure/evals/portao_t112.py`, `portao_t113.py`, `portao_t114.py`, `portao_t115.py` e `portao_t117.py`; `python3 docs/skills/ai-project-structure/evals/verify_repository.py`; `python3 docs/skills/ai-project-structure/scripts/validate_structure.py . --strict`. As URLs de `laravel.md` foram abertas com `curl` em 2026-12-04 (105 URLs, todas 200; ver a evidencia da T-117).
-- Resultado: portoes 10/10, 10/10, 7/7, 6/6 e 9/9; verificador 95/95; `--strict` com 0 erros e 0 avisos. Falta o julgamento humano: leitura de `stack.md` e `laravel.md` por outro modelo (e a entrevista da pergunta 6 simulada), PR, tag e Release (T-116, parada por ordem do usuario).
+- Resultado: portoes 10/10, 10/10, 7/7, 6/6 e 9/9; verificador 95/95; `--strict` com 0 erros e 0 avisos. Julgamento humano e de outros modelos: duas revisoes somente leitura do GPT 6 Luna (achados corrigidos em `ad69ef0` e `f669072`) e a entrevista da pergunta 6 simulada com o Grok 4.6 (`docs/consensus/2026-12-04-laravel-debate/simulacao-entrevista.md`). Publicacao: PR #10 com CI verde em Linux e macOS, squash `c55632c`, tag `v2.16.0`, Release publicada pelo `release.yml` (T-116). `Concluida` em 2026-12-04, com a publicacao autorizada pelo usuario.

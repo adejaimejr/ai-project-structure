@@ -30,8 +30,7 @@ Modelo de linha concluida:
 
 ## Proximas Tarefas
 
-- T-116: Publicar a skill 2.16.0: pull request do branch `room/pesquisar-laravel-rust-e-go-zhuz` para `main` com os dois portoes verdes no CI em Linux e macOS, depois tag anotada `v2.16.0` no commit do bump e Release (regra do projeto; a thread deste trabalho nao deu push, por ordem do usuario). (prioridade: media) (spec: 0009-analise-de-stack)
-
+- (Vazio.)
 
 ## Aguardando Usuario
 
@@ -39,6 +38,8 @@ Modelo de linha concluida:
 
 ## Concluidas
 
+- 2026-12-04 T-116: Publicar a skill 2.16.0: pull request do branch `room/pesquisar-laravel-rust-e-go-zhuz` para `main` com os dois portoes verdes no CI em Linux e macOS, depois tag anotada `v2.16.0` no commit do bump e Release (regra do projeto; a thread deste trabalho nao deu push, por ordem do usuario). (prioridade: media) (spec: 0009-analise-de-stack)
+  - Evidencia: tipo=comando; procedimento=gh pr checks 10 --watch; gh pr merge 10 --squash; git tag -a v2.16.0 c55632c e git push origin v2.16.0; gh run watch 47329161255 --exit-status; gh release view v2.16.0; resultado=PR #10 com actionlint, ci e gates em ubuntu-latest e macos-latest todos pass; squash c55632c em main, identico ao branch revisado; tag v2.16.0 no c55632c; release.yml exit 0; Release "ai-project-structure 2.16.0" com ai-project-structure-2.16.0.zip e .sha256. Publicacao autorizada pelo usuario na conversa de 2026-12-04.
 - 2026-12-04 T-117: Revisar a analise de stack da skill 2.16.0 (spec 0009) com as decisoes do usuario de 2026-12-04 (DEC-011 a DEC-018): Laravel PHP sai; a decisao de stack nao e mais opcional (usar framework ou nao, qual framework, qual variante, ou nenhum framework; Avançar vira tarefa); Laravel Rust e prioridade e Go entra pelos criterios; oitava secao `## Ecossistema`, Armadilhas Conhecidas, aviso do token de API, "teste verde nao basta" e ler a documentacao instalada antes de codar; links de Go e Rust dos repositorios do framework. Sem PR, tag, Release nem bump novo. (prioridade: alta) (spec: 0009-analise-de-stack) (verifica: python3 docs/skills/ai-project-structure/evals/portao_t117.py)
   - Evidencia: tipo=comando; procedimento=python3 docs/skills/ai-project-structure/evals/portao_t117.py, mais portao_t112 a portao_t115, verify_repository.py e validate_structure.py . --strict; resultado=portoes 117 a 9/9, 112 a 10/10, 113 a 10/10, 114 a 7/7 e 115 a 6/6; verificador 95/95; --strict 0 erros e 0 avisos. Conferencia: 105 URLs de laravel.md abertas com curl em 2026-12-04, todas 200 (redirect so de barra final ou ancora); mutacoes em laravel.md (secao Ecossistema renomeada, regra do guard enfraquecida, link de Vite quebrado, Laravel PHP reintroduzido, Cloud MCP trocado por Boost) reprovam portao_t113 e portao_t117.
 - 2026-12-04 T-115: Fechamento: consenso de Laravel `resolvido`, decisao em DECISIONS.md, SESSION, CHANGELOG da raiz, rotacao de CONSENSUS.md e Evidencia De Conclusao da spec 0009. (prioridade: media) (spec: 0009-analise-de-stack) (verifica: python3 docs/skills/ai-project-structure/evals/portao_t115.py)

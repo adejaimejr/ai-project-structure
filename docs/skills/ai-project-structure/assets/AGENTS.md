@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- ai-project-structure:core:start v2.15.0 -->
+<!-- ai-project-structure:core:start v2.16.0 -->
 <!-- Bloco gerenciado pela skill ai-project-structure. Nao edite dentro dos
      marcadores: atualizacoes da skill podem substituir este bloco (sempre com
      confirmacao). Regras especificas deste projeto vao na secao
@@ -63,6 +63,9 @@ Leia tambem quando necessario:
 - Antes de editar, entenda o objetivo, o contexto e o estado atual.
 - Prefira mudancas pequenas, focadas e faceis de revisar.
 - Nao refatore fora do escopo da tarefa.
+- Antes de criar infraestrutura (autenticacao, autorizacao, ORM, migrations, cache, storage, filas, e-mail, notificacoes, agendamento, testes), confira `docs/STACK.md` e a documentacao oficial da versao usada; se a stack ou uma dependencia instalada resolve, use o recurso nativo.
+- Quando a stack trouxer guias ou agent skills oficiais, siga-os para codigo e API; este arquivo governa processo, memoria e verificacao.
+- Implementacao propria dessas camadas ou dependencia nova so com a lacuna explicada, confirmacao do usuario e registro em `docs/DECISIONS.md`. Nunca escreva criptografia, hash de senha ou sessao a mao.
 - Nao sobrescreva conteudo existente sem preservar, mesclar ou pedir confirmacao.
 - Quando houver ambiguidade importante, registre a duvida e proponha uma decisao.
 - Quando concluir trabalho relevante, atualize a memoria do projeto conforme a regra de gatilho abaixo.

@@ -365,6 +365,7 @@ ETAPAS = [
     "verificar_convencoes",
     "verificar_progresso_de_specs",
     "verificar_evals_json",
+    "verificar_frameworks",
     "verificar_scripts",
     "verificar_testes_do_loop",
     "verificar_testes_do_consenso",
@@ -831,6 +832,39 @@ def verificar_evals_json(res, verbose=False):
             if not (EVALS / rel).exists():
                 problemas.append(f"eval {ev['id']} aponta para {rel}, que nao existe")
     res.check(not problemas, f"{len(evals)} evals coerentes", "; ".join(problemas))
+
+
+# Formato fixo de um arquivo de references/frameworks/ (spec 0009, DEC-002): oito secoes, na ordem.
+FRAMEWORK_SECOES = [
+    "Quando Serve",
+    "Links Oficiais",
+    "Regra De Versao",
+    "Recursos Nativos",
+    "Guias E Skills Oficiais",
+    "Linhas Para STACK.md E QUALITY.md",
+    "Escolha Entre Variantes",
+    "Ecossistema",
+]
+
+
+def verificar_frameworks(res, verbose=False):
+    """Cada arquivo de references/frameworks/ (fora o README) tem as oito secoes na ordem, so links
+    https e nenhum caractere fora do ASCII; o README e o `stack.md` existem e citam a pasta."""
+    pasta = SKILL / "references" / "frameworks"
+    arquivos = sorted(p for p in pasta.glob("*.md") if p.name != "README.md")
+    if not res.check(bool(arquivos) and (pasta / "README.md").is_file(),
+                     "references/frameworks/ tem README.md e ao menos um framework"):
+        return
+    for arq in arquivos:
+        texto = read(arq)
+        titulos = re.findall(r"^## (.+?)\s*$", texto, re.MULTILINE)
+        res.check(titulos == FRAMEWORK_SECOES, f"frameworks/{arq.name}: as oito secoes do formato, na ordem",
+                  ", ".join(titulos))
+        res.check(not re.search(r"(?<![\w/])http://", texto) and texto.isascii(),
+                  f"frameworks/{arq.name}: so links https e so ASCII")
+    stack = read(SKILL / "references" / "stack.md")
+    res.check("references/frameworks/" in stack and "frameworks/README.md" in stack,
+              "references/stack.md manda ler references/frameworks/ e o README da pasta")
 
 
 def verificar_scripts(res, verbose):

@@ -1,7 +1,7 @@
 ---
 name: ai-project-structure
-version: "2.15.0"
-description: Cria, atualiza e valida a estrutura Markdown multiagente (AGENTS.md, CLAUDE.md, GEMINI.md e memoria em docs/ com SESSION, MEMORY, CONSENSUS, DECISIONS, TASKS) para projeto tocado por varias IAs ou sessoes. Use quando o pedido citar essa estrutura, seus arquivos ou a skill pelo nome ("estrutura multiagente", "AGENTS.md e docs/", "memoria do projeto em docs/"); para converter um diretorio, ATUALIZAR para a versao nova da skill ou VALIDAR a estrutura; para ativar specs, ativar, rodar ou configurar o loop, ou ativar o modulo github (comunidade, templates, CI); ou para rodar consenso com outros modelos ("roda um consenso", "segunda opiniao", "revalida o achado", "retoma a rodada"). NAO dispare sozinha em pedido generico de criar projeto, pasta, repositorio ou scaffold ("cria projeto", "inicia projeto novo", "monta a base") que nao cite a estrutura; quem decide se o projeto precisa dela e o usuario ou o agente gestor, e no maximo ofereca em uma linha. Cria os arquivos de fato.
+version: "2.16.0"
+description: Cria, atualiza e valida a estrutura Markdown multiagente (AGENTS.md, CLAUDE.md, GEMINI.md e memoria em docs/ com SESSION, MEMORY, CONSENSUS, DECISIONS, TASKS) para projeto tocado por varias IAs ou sessoes. Use quando o pedido citar essa estrutura, seus arquivos ou a skill pelo nome ("estrutura multiagente", "AGENTS.md e docs/", "memoria do projeto em docs/"); para converter um diretorio, ATUALIZAR para a versao nova da skill ou VALIDAR a estrutura; para ativar specs, ativar, rodar ou configurar o loop, ou ativar o modulo github (comunidade, templates, CI); analisar a stack do projeto; ou para rodar consenso com outros modelos ("roda um consenso", "segunda opiniao", "revalida o achado", "retoma a rodada"). NAO dispare sozinha em pedido generico de criar projeto, pasta, repositorio ou scaffold ("cria projeto", "inicia projeto novo", "monta a base") que nao cite a estrutura; quem decide se o projeto precisa dela e o usuario ou o agente gestor, e no maximo ofereca em uma linha. Cria os arquivos de fato.
 ---
 
 # AI Project Structure
@@ -14,7 +14,8 @@ A estrutura tem como nucleo:
 - arquivos opcionais (`ARCHITECTURE`, `API`, `DATA_MODEL`, `GLOSSARY`, `ONBOARDING`, `ROADMAP`, `PROMPTS`, `STACK`);
 - modulo opcional de specs (`docs/specs/`) para trabalho tamanho-feature;
 - modulo opcional de loop, que executa uma tarefa verificavel sem supervisao. Nunca entra no scaffold e so pode ser ativado em projeto que ja tem comando real em "Testes E Validacao" de `QUALITY.md`;
-- modulo opcional `github`, que entrega a camada GitHub do repositorio (arquivos de comunidade, templates de issue e PR, `dependabot.yml`, `ci.yml`). So entra com resposta explicita na pergunta 5; com ele ativo, a raiz minima admite tambem `.github/` e dotfiles de configuracao (como `.gitattributes`).
+- modulo opcional `github`, que entrega a camada GitHub do repositorio (arquivos de comunidade, templates de issue e PR, `dependabot.yml`, `ci.yml`). So entra com resposta explicita na pergunta 5; com ele ativo, a raiz minima admite tambem `.github/` e dotfiles de configuracao (como `.gitattributes`);
+- decisao de stack (`references/stack.md`): no scaffold e a pergunta 6, e o agente e o usuario chegam juntos a uma decisao registrada, nesta ordem: usar framework ou nao; qual framework, se houver mais de um em `references/frameworks/`; qual variante ou linguagem; ou "nenhum framework" (decisao valida). Laravel (`references/frameworks/laravel.md`), com Laravel Rust como prioridade e Laravel Go quando os criterios apontam, e o candidato para app web, API e app com backend. "Avançar" adia e vira pendencia em `TASKS.md`; o agente nunca decide sozinho. Em projeto existente, entra a pedido ("analisa a stack"); nunca e modulo ativo nem regra de `AGENTS.md`.
 
 A partir da versao 2.2.0 a estrutura tambem cobra que o trabalho seja verificavel:
 
@@ -52,7 +53,7 @@ Liste arquivos do destino que coincidem com algum arquivo da estrutura. Se houve
 
 Regra de ouro: se o pedido inicial do usuario ja respondeu uma pergunta, NAO a repita - registre a resposta e siga. Faca apenas as perguntas em aberto, numeradas, com opcoes numeradas. Toda pergunta aceita resposta livre. "Avançar" adia a resposta e vira pendencia registrada - **nunca autoriza inferir a resposta**.
 
-O usuario pode responder tudo de uma vez (ex: "1: minha-loja; 2: loja de camisetas; 3: 1; 4: 1; 5: 1").
+O usuario pode responder tudo de uma vez (ex: "1: minha-loja; 2: loja de camisetas; 3: 1; 4: 1; 5: 1; 6: 1").
 
 ```text
 **1. Qual o nome do projeto?**
@@ -78,9 +79,16 @@ O usuario pode responder tudo de uma vez (ex: "1: minha-loja; 2: loja de camiset
    1. Nao (recomendado) - da para ativar depois pedindo a esta skill
    2. Sim, em ingles (en) - comunidade, templates, dependabot e ci.yml em ingles
    3. Sim, em portugues (pt-BR) - os mesmos arquivos em portugues
+
+**6. Qual a decisao de stack do projeto?** (voce e o agente decidem juntos, nesta ordem: usar framework ou nao; qual framework, se houver mais de um; qual variante ou linguagem; ou "nenhum framework", que tambem e decisao)
+   1. Decidir agora, conversando - segue references/stack.md depois de criar a estrutura
+   2. Ja decidi - escrever a stack (framework e variante, ou "nenhum framework")
+   3. Avançar - adia: cria a tarefa "Decidir a stack do projeto" em TASKS.md
 ```
 
 Sem preferencia clara nas perguntas 3, 4 e 5, sugira as opcoes marcadas como recomendadas. Na pergunta 5, "Avançar" ou silencio contam como nao responder: o modulo `github` nao ativa sem resposta explicita, e a lingua nunca e escolhida por inferencia.
+
+Pergunta 6: recomende "1" (decidir agora). Projeto que e CLI, biblioteca, docs ou script termina a conversa depressa em "nenhum framework", que conta como decisao registrada. "Avançar" ou silencio **adiam**: viram a tarefa "Decidir a stack do projeto" em `TASKS.md` e o agente nunca decide por inferencia nem escolhe stack sozinho. Se o pedido inicial ja disse a stack, nao a repita: registre-a como resposta "2".
 
 Nao pergunte sobre git. **Nao inicialize repositorio git** a menos que o usuario peca explicitamente.
 
@@ -189,13 +197,17 @@ O template termina no fim do bloco cercado de "Modelo Para Nova Sessao". Insira 
 
 Use a data de hoje no formato AAAA-MM-DD.
 
+### 6b. Decisao de stack (sempre, no scaffold)
+
+Depois da entrada em `SESSION.md`, siga `references/stack.md` e conduza os quatro degraus com o usuario (usar framework ou nao; qual framework; qual variante; ou "nenhum framework"). Resposta "2" na pergunta 6: registre o que o usuario disse e siga o passo 6 de `stack.md` (decisao, `STACK.md`, comando de teste real). A decisao preenche `docs/STACK.md` (crie do template se a estrutura foi minimal), `docs/QUALITY.md` e `docs/DECISIONS.md`, e acrescenta uma linha em "Decisoes Tomadas" da entrada de `SESSION.md`. Resposta "Avançar" ou silencio: nao decida; crie a tarefa "Decidir a stack do projeto" em `docs/TASKS.md` e siga.
+
 ### 7. Reporte ao usuario
 
 No final, liste de forma curta:
 
 - caminho absoluto do destino;
-- nivel escolhido (completa ou minimal), se o modulo de specs foi ativado e se o modulo `github` foi ativado (e em que lingua);
-- versao da estrutura: 2.15.0;
+- nivel escolhido (completa ou minimal), se o modulo de specs foi ativado, se o modulo `github` foi ativado (e em que lingua) e a decisao de stack (o que ficou decidido, inclusive "nenhum framework", ou a tarefa de pendencia se foi adiada);
+- versao da estrutura: 2.16.0;
 - arquivos criados (em arvore);
 - proximo passo sugerido: preencher os demais campos de `PROJECT_CONTEXT.md` e adicionar tarefas iniciais em `TASKS.md`;
 - oferta: "quer validar a estrutura? `python3 <dir-desta-skill>/scripts/validate_structure.py <destino>`".
@@ -265,6 +277,10 @@ Quando o usuario pedir uma segunda opiniao de outros modelos (ex: "roda um conse
 6. **Entregue sem julgar.** As secoes de julgamento (`Pontos De Acordo`, `Riscos E Tradeoffs`, `Consenso Final`, `Decisao Para Registrar Em DECISIONS.md`) nascem com "(A preencher.)" e sao da pessoa. Nao resuma as posicoes como se fossem consenso, nao declare convergencia e nao decida por maioria; diga onde estao a entrada e o sidecar `docs/consensus/<run-id>/` e deixe a pessoa ler.
 
 Limites, ditos sempre que couber: a varredura de segredo tem falso negativo, nao ha teto de custo e `docs/MEMORY.md` desatualizado dispara o revisor errado. Uso, exit codes, forma da entrada, retomada e "O Que A Operacao Nunca Faz" estao em `references/consenso.md`.
+
+## Analisar A Stack
+
+Rota para projeto existente, e tambem o passo 6b do scaffold. Quando o usuario pedir ("analisa a stack", "qual stack usar", "vale usar Laravel aqui?"), ou responder "1" ou "2" na pergunta 6, siga `references/stack.md`. Fluxo curto: perguntas numeradas do que falta (regra "Nunca Inferir"); decisao em quatro degraus (usar framework ou nao; qual framework; qual variante; ou "nenhum framework"); avaliacao com criterios explicitos; recomendacao com o porque, em que a decisao e do usuario (para app web, API ou app com backend, a recomendacao inicial e Laravel Rust, e Laravel Go entra quando os criterios apontam; CLI, biblioteca, docs e script recebem "nenhum framework", e projeto existente em outra stack nao migra por padrao); e registro em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, **sempre com um comando de teste real e tarefas com `(verifica: ...)`**. Os frameworks suportados sao os arquivos de `references/frameworks/`; stack sem arquivo ali segue o caminho generico. **Nunca decida pelo usuario**: "Avançar" vira pendencia em `TASKS.md`. Nao instale nada sem o sim do usuario.
 
 ## Ativar O Modulo De Loop
 

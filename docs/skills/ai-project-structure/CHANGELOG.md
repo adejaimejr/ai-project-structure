@@ -2,6 +2,48 @@
 
 Historico de versoes da skill. A versao canonica vive no frontmatter do `SKILL.md`.
 
+## 2.16.0 - 2026-12-04
+
+Bump que leva a decisao de stack (spec 0009) e uma regra agnostica no bloco core.
+Marcadores `core`, `specs`, `loop` e `github` em v2.16.0. Portoes: `evals/portao_t112.py`,
+`evals/portao_t113.py`, `evals/portao_t114.py` e `evals/portao_t117.py`.
+
+- Bloco core, secao "Como Trabalhar": tres linhas novas (texto aprovado no consenso de 2026-12-04).
+  Antes de criar infraestrutura (autenticacao, autorizacao, ORM, migrations, cache, storage, filas,
+  e-mail, notificacoes, agendamento, testes), conferir `docs/STACK.md` e a documentacao oficial da versao
+  usada e usar o recurso nativo; guias e agent skills oficiais da stack mandam em codigo e API, e o
+  `AGENTS.md` em processo, memoria e verificacao; implementacao propria ou dependencia nova so com a
+  lacuna explicada, confirmacao do usuario e registro em `docs/DECISIONS.md`; nunca criptografia, hash de
+  senha ou sessao a mao. Projeto que atualizar o bloco recebe essas linhas pelo fluxo normal de
+  `references/atualizacao.md`, com confirmacao.
+- `SKILL.md`: pergunta 6 da entrevista vira a **decisao de stack**, que nao e opcional no scaffold: agente e
+  usuario chegam juntos a uma decisao, nesta ordem: usar framework ou nao; qual framework, se houver mais de
+  um em `references/frameworks/`; qual variante ou linguagem; ou "nenhum framework" (decisao valida, p.ex.
+  CLI, biblioteca, docs, script). Opcoes: decidir agora, ja decidi, "Avançar" (adia: vira a tarefa "Decidir a
+  stack do projeto" em `TASKS.md`; o agente nunca decide sozinho). Passo 6b sempre roda; a rota "Analisar A
+  Stack" ("analisa a stack") continua para projeto existente.
+- `references/stack.md`: roteiro da decisao (oito perguntas numeradas com a regra "Nunca Inferir", incluindo
+  clientes do projeto e frontend; decisao em quatro degraus; criterios explicitos; recomendacao com
+  alternativas em uma linha; registro em `DECISIONS.md`, `STACK.md` e `QUALITY.md`). Regras que o registro
+  carrega: "teste verde nao basta" (toda feature prova o login ou guard real, sem `ActingAs`/`acting_as` como
+  unica prova), ler a documentacao da versao instalada antes de escrever codigo, e aviso de token de API para
+  cliente mobile ou desktop. A decisao sempre termina com um comando de teste real e tarefas com `(verifica: ...)`.
+- `references/frameworks/`: pasta dos frameworks suportados, lida pelo `stack.md`. `README.md` define o
+  formato fixo de **oito secoes** (a oitava, `## Ecossistema`, e obrigatoria) e como adicionar outro framework.
+  `laravel.md` e o primeiro, com as variantes **Laravel Rust (prioridade) e Laravel Go**; Laravel PHP nao faz
+  parte da skill. Links oficiais (repositorios do framework para tags, atualizacao e seguranca; do esqueleto so
+  para o esqueleto e as notas do starter), regra de conferir a versao e ler a documentacao instalada antes de
+  codar, recursos nativos, skills que Go e Rust trazem, "Armadilhas Conhecidas" dos pilotos (rota de API sem
+  guard da 500, testes exigem Postgres ou SQLite em memoria, exemplos desatualizados no Rust), linhas para
+  `STACK.md` e `QUALITY.md`, a escolha entre variantes (clientes do projeto, frontend, robustez, desempenho,
+  quem mantem, hospedagem; velocidade de build de menor peso) e o ecossistema: Inertia (React, Vue, Svelte),
+  Vite, broadcasting e Reverb, Laravel Cloud e Cloud MCP, starters oficiais, Tauri 2 (Rust) e Wails (Go),
+  Flutter e React Native, e a regra do guard de token de API. Sem documentacao copiada e sem numero de versao fixo.
+- `evals/verify_repository.py`: etapa `verificar_frameworks`. `evals/evals.json`: evals 15 e 16.
+- Conserto em `evals/test_cloudroom_agente.py` (nao distribuido): o `BASH_ENV` do Cloudroom reinseria
+  `/usr/local/bin` no PATH do `bash` e o cenario I2 ("sem room-cli") chamava o `room-cli` real, abrindo
+  uma thread paga a cada rodada do verificador. O teste agora remove `BASH_ENV` e `ENV` do ambiente.
+
 ## 2.15.0 - 2026-10-21
 
 Bump que leva o adaptador Cloudroom (spec 0008). Marcadores `core`, `specs`, `loop` e `github`

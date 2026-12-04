@@ -17,7 +17,8 @@ ai-project-structure/
 │   ├── partials/       # blocos de insercao specs, loop e github (nunca copiados ao projeto)
 │   ├── github/         # modulo opcional github: en/ e pt-BR/, copiados so quando ativado
 │   └── docs/...        # inclui docs/specs/README.md (modulo opcional)
-├── references/         # fluxos detalhados: atualizacao.md, specs.md, loop.md, consenso.md, github.md
+├── references/         # fluxos detalhados: atualizacao.md, specs.md, loop.md, consenso.md, github.md, cloudroom.md, stack.md
+│   └── frameworks/     # frameworks suportados pela analise de stack: README.md (formato) e laravel.md
 ├── scripts/
 │   ├── validate_structure.py   # validador (Python 3, so stdlib)
 │   ├── loop.sh                 # modulo de loop: orquestra uma rodada
@@ -194,6 +195,17 @@ copia a camada GitHub de `assets/github/` (comunidade em `docs/`, templates de i
 `dependabot.yml`, `ci.yml`) na lingua escolhida e insere o bloco `github` em `AGENTS.md`.
 Nunca ativa sem resposta explicita e nunca roda `gh`: o passo a passo, o checklist de
 configuracao do repositorio e o fluxo de versao estao em `references/github.md`.
+
+## Decisao de stack
+
+No scaffold a pergunta 6 conduz uma decisao de stack, sempre: voce e a skill decidem juntos usar framework ou
+nao, qual framework (se houver mais de um), qual variante ou linguagem, ou "nenhum framework", que tambem e
+decisao. "Avançar" adia e vira tarefa em `TASKS.md`; a skill nunca decide sozinha. Em projeto existente, peca
+"analisa a stack". A decisao fica em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, sempre com um
+comando de teste real. Laravel e o candidato para app web, API e app com backend, com Laravel Rust como
+prioridade e Laravel Go quando os criterios apontam; o roteiro esta em `references/stack.md` e cada framework
+suportado e um arquivo de `references/frameworks/` (formato de oito secoes em `references/frameworks/README.md`).
+Nao e modulo ativo e nao instala nada sem o seu sim.
 
 ## Versionamento
 

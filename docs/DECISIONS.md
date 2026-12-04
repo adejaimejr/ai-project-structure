@@ -20,6 +20,48 @@ Registro de decisoes importantes do projeto.
 - 
 ```
 
+## 2026-12-04 - Decisao de stack no scaffold, com Laravel Rust e Go (revisao da spec 0009)
+
+### Decisao
+
+- Laravel PHP sai da skill: nao e candidato nem e citado como opcao em `references/stack.md` e `references/frameworks/laravel.md`. As variantes sao Laravel Rust e Laravel Go (DEC-011 da spec; substitui DEC-010).
+- A decisao de stack deixa de ser opcional no scaffold. Agente e usuario chegam juntos a uma decisao, nesta ordem: usar framework ou nao; qual framework, se ha mais de um em `references/frameworks/`; qual variante ou linguagem; ou "nenhum framework" (CLI, biblioteca, docs, script), decisao valida e registrada. A pergunta 6 da entrevista vira esse passo; "Avançar" adia e vira a tarefa "Decidir a stack do projeto" em `TASKS.md`, nunca autoriza o agente a decidir. A rota "analisa a stack" para projeto existente continua (DEC-012).
+- Laravel Rust e a prioridade para app web, API e app com backend; Laravel Go entra quando os criterios apontam (equipe que domina Go, ciclo de compilacao rapido como requisito explicito). Criterios: clientes do projeto (so web, mobile, desktop), frontend, robustez, desempenho, quem mantem, hospedagem; velocidade de build e o de menor peso (DEC-013).
+- `laravel.md` ganha a secao `## Ecossistema` (formato de oito secoes, conferido por `verificar_frameworks`), `### Armadilhas Conhecidas` dos pilotos e o aviso do token de API: Go e Rust nao trazem token pronto; guard de token so com a lacuna explicada, sim do usuario, registro aqui, testes de seguranca (token invalido, revogado, de outro usuario) e revisao por outro modelo; nunca guard que devolve usuario nulo ou fixo (DEC-014 a DEC-016).
+- Regras de trabalho: "teste verde nao basta" (toda feature prova o login ou guard real, sem `ActingAs` ou `acting_as` como unica prova) e ler a documentacao da versao instalada antes de escrever codigo (DEC-017). Links de Go e Rust: repositorios do framework para tags, atualizacao e seguranca; os do esqueleto so para o esqueleto e as notas do starter (DEC-018).
+- Nada foi publicado e nada sera por ora: sem PR, tag, Release nem bump novo. A skill continua em 2.16.0 (nao lancada).
+
+### Motivo
+
+- O usuario quer que todo projeto passe por uma decisao de stack deliberada, em vez de a analise depender de um "sim" que costuma ser pulado; "nenhum framework" cobre CLI, biblioteca e docs sem forcar framework.
+- Os pilotos de 2026-12-04 (seis execucoes com Grok, Sonnet e Neon, em `docs/consensus/2026-12-04-laravel-debate/pilotos.md`) mostraram que teste verde nao prova login real (Grok em Go entregou um guard que devolvia sempre nulo), que a documentacao instalada evita API inventada, e que Go e Rust pedem guard escrito a mao para token de API.
+
+### Impacto
+
+- Skill 2.16.0 (ainda nao lancada) com `stack.md`, `frameworks/README.md`, `laravel.md`, pergunta 6 e passo 6b do `SKILL.md`, evals 15 e 16 e `verificar_frameworks` em oito secoes. Portoes `portao_t112.py` e `portao_t113.py` ajustados e `portao_t117.py` novo (T-117).
+- Para adicionar outro framework: um arquivo novo em `references/frameworks/` com as oito secoes; `stack.md` nao muda.
+
+## 2026-12-04 - Analise de stack opcional, com Laravel como candidato principal
+
+### Decisao
+
+- A skill ganha uma analise de stack **opcional**, nao um padrao: `references/stack.md`, ativada so por resposta "sim" na pergunta 6 da entrevista ou a pedido ("analisa a stack"). A IA pergunta o que falta, avalia com criterios explicitos, recomenda com o porque e o usuario decide; a decisao e registrada em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, sempre com um comando de teste real e tarefas com `(verifica: ...)`.
+- Laravel (PHP, Go e Rust) e o candidato principal para app web e API; CLI, biblioteca, docs e script recebem "nao se aplica"; projeto existente em outra stack nao migra por padrao. Alternativas so quando o caso pede outra coisa, em uma linha.
+- `references/frameworks/` guarda um arquivo por framework suportado, em formato fixo de sete secoes; `laravel.md` e o primeiro. So links oficiais e instrucoes, com a regra de conferir a versao instalada e a atual nos links antes de agir. Nada de aviso de maturidade nem de beta como risco.
+- O bloco core ganha a regra agnostica de reaproveitar antes de criar infraestrutura e de seguir as skills e guias oficiais da stack para codigo e API (o `AGENTS.md` governa processo, memoria e verificacao). Skill 2.16.0.
+
+### Motivo
+
+- Pedido do usuario depois do consenso de 2026-12-04, em que quatro modelos rejeitaram Laravel como padrao da skill: o usuario sofre com projetos sem padronizacao, com medo de quebrar uma coisa ao arrumar outra e de seguranca. A skill serve tambem a CLI, biblioteca e docs, entao a stack nao pode ser imposta; a analise caso a caso e opcional resolve a dor sem amarrar a skill.
+- Documentacao de framework copiada envelhece (o Laravel lanca versao toda semana); link oficial com regra de conferencia nao.
+- Framework sozinho nao garante projeto que nao quebra nem seguro: por isso a analise termina sempre exigindo teste real. A conferencia dos links mostrou ainda que o "Agent Kit" da Laravel serve para construir agentes, nao para guiar o agente que escreve o projeto; o guia de codigo em PHP e o Laravel Boost.
+
+### Impacto
+
+- Skill 2.16.0, bloco core com tres linhas novas em "Como Trabalhar"; projeto existente recebe a regra pelo fluxo normal de atualizacao do bloco, com confirmacao.
+- Para adicionar outro framework (Rails, Django, Next.js): um arquivo novo em `references/frameworks/` com as sete secoes; `stack.md` nao muda.
+- Detalhe e decisoes locais (DEC-001 a DEC-018) em `docs/specs/0009-analise-de-stack.md`. A DEC-010 (Laravel PHP como variante padrao) foi substituida pelo usuario no mesmo dia: veja a entrada "Decisao de stack no scaffold" acima. Esta entrada fica como historico.
+
 ## 2026-10-21 - Validador avisa corrida incompleta so quando uma entrada de CONSENSUS.md aponta para ela
 
 ### Decisao

@@ -449,3 +449,63 @@ As entradas anteriores a 2026-09-03 (e as duas rodadas de P-7/P-8 e P-9 da spec 
 ### Decisao Para Registrar Em DECISIONS.md
 
 - Sim: "O adaptador Cloudroom nao entra no consenso enquanto o Cloudroom nao isolar um filho por pasta", registrada em `docs/DECISIONS.md` em 2026-10-21.
+
+## 2026-12-04 - Laravel Rust, Laravel Go e Laravel como padrao do ai-project-structure
+
+**Status:** aberto
+
+**Proximo passo:** o usuario decide se a regra "Reaproveitar Antes De Criar" entra no `AGENTS.md` padrao da skill (bloco core, nova versao). Dono: usuario.
+
+**Metodo:** debate-aberto
+
+**Exposicao previa a outras posicoes:** sim
+
+**Rodada:** 2 de 2
+
+### Contexto
+
+- Laravel lancou o Laravel Rust (beta, 2026-12-01) e o Laravel Go (beta, 2026-12-02), ambos com agent skills embutidas. A tese do Taylor Otwell: com humanos lendo cada vez menos codigo, convencao forte e framework batteries-included pesam mais.
+- Tese do usuario: Laravel deixa projetos feitos com IA mais profissionais e seguros; models, migrations, cache, storage, auth, social login, notificacoes, filas, workflows e testes a IA deveria reaproveitar, nao criar.
+- Rodada 1 cega (cada um sem ver os outros); rodada 2 aberta, com as quatro posicoes e o argumento novo do usuario. Brief e respostas integrais em `docs/consensus/2026-12-04-laravel-debate/`.
+- Participantes: Claude (claude-opus-5-5), GPT (codex, gpt-6.2-sol), Antigravity (modelo padrao do harness), Gemini 4 Neon (via Cursor).
+
+### Pergunta Ou Decisao
+
+- A tese procede? Laravel deve virar (a) padrao da skill, (b) modulo ou perfil opcional, (c) so apontamento generico de stack, ou (d) outra coisa?
+
+### Posicao Do Codex
+
+- Tese procede em parte: os mecanismos existem (convencao, validacao, policies, Boost), mas "mais seguro" ainda nao tem comparacao controlada. Benchmark de Go nao mede o Laravel Go; tratar 10x como hipotese. Voto c, confianca 9. Rodada 2: propoe regra de reaproveitamento em "Como Trabalhar".
+
+### Posicao Do Claude
+
+- Ganho vem de framework opinativo, nao da marca; Rails e Django dao o mesmo. Framework novo e desvantagem para IA (pouco treino). Voto c, confianca 8. Rodada 2: propoe secao "Reaproveitar Antes De Criar".
+
+### Posicao Do Gemini
+
+- Antigravity: mesma leitura; acoplar a skill a beta gera manutencao e briga com o Agent Kit oficial. Voto c, confianca 9.
+- Neon: idem; Next.js sofre mais deriva por ecossistema fragmentado; Go e Rust so apos a 1.0. Voto c, confianca 9.
+
+### Pontos De Acordo
+
+- 4 de 4 votam c, nas duas rodadas.
+- O argumento do usuario e forte para escolher framework batteries-included (Laravel, Rails, Django) num projeto web, e nao justifica amarrar a skill, que serve tambem a CLI, biblioteca e docs.
+- Laravel PHP para producao hoje; Go e Rust so pilotos ate a 1.0.
+- Falta no `AGENTS.md` padrao uma regra agnostica de reaproveitamento e a fronteira com skills oficiais da stack (stack governa codigo e API; `AGENTS.md` governa processo e memoria).
+
+### Riscos E Tradeoffs
+
+- Doc de framework copiada para a skill envelhece, sobretudo em beta.
+- Neon e Antigravity rejeitaram o criterio de mudanca do Claude: evidencia de menos bug com Laravel justificaria escolher Laravel nos projetos, nao embutir na skill. Claude aceita.
+- MCP do Laravel Cloud com escrita amplia o impacto de erro do agente.
+
+### Consenso Final
+
+- Opcao c, com ajuste no core: regra de reaproveitamento antes de criar e fronteira com skills oficiais da stack. Texto proposto:
+  - Antes de criar infraestrutura (autenticacao, autorizacao, ORM, migrations, cache, storage, filas, e-mail, notificacoes, agendamento, testes), confira `docs/STACK.md` e a documentacao oficial da versao usada; se a stack ou uma dependencia instalada resolve, use o recurso nativo.
+  - Quando a stack trouxer guias ou agent skills oficiais, siga-os para codigo e API; este arquivo governa processo, memoria e verificacao.
+  - Implementacao propria dessas camadas ou dependencia nova so com a lacuna explicada, confirmacao do usuario e registro em `docs/DECISIONS.md`. Nunca escreva criptografia, hash de senha ou sessao a mao.
+
+### Decisao Para Registrar Em DECISIONS.md
+
+- Pendente da aprovacao do usuario.

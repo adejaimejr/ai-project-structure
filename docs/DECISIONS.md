@@ -20,6 +20,27 @@ Registro de decisoes importantes do projeto.
 - 
 ```
 
+## 2026-12-04 - Analise de stack opcional, com Laravel como candidato principal
+
+### Decisao
+
+- A skill ganha uma analise de stack **opcional**, nao um padrao: `references/stack.md`, ativada so por resposta "sim" na pergunta 6 da entrevista ou a pedido ("analisa a stack"). A IA pergunta o que falta, avalia com criterios explicitos, recomenda com o porque e o usuario decide; a decisao e registrada em `docs/DECISIONS.md`, `docs/STACK.md` e `docs/QUALITY.md`, sempre com um comando de teste real e tarefas com `(verifica: ...)`.
+- Laravel (PHP, Go e Rust) e o candidato principal para app web e API; CLI, biblioteca, docs e script recebem "nao se aplica"; projeto existente em outra stack nao migra por padrao. Alternativas so quando o caso pede outra coisa, em uma linha.
+- `references/frameworks/` guarda um arquivo por framework suportado, em formato fixo de sete secoes; `laravel.md` e o primeiro. So links oficiais e instrucoes, com a regra de conferir a versao instalada e a atual nos links antes de agir. Nada de aviso de maturidade nem de beta como risco.
+- O bloco core ganha a regra agnostica de reaproveitar antes de criar infraestrutura e de seguir as skills e guias oficiais da stack para codigo e API (o `AGENTS.md` governa processo, memoria e verificacao). Skill 2.16.0.
+
+### Motivo
+
+- Pedido do usuario depois do consenso de 2026-12-04, em que quatro modelos rejeitaram Laravel como padrao da skill: o usuario sofre com projetos sem padronizacao, com medo de quebrar uma coisa ao arrumar outra e de seguranca. A skill serve tambem a CLI, biblioteca e docs, entao a stack nao pode ser imposta; a analise caso a caso e opcional resolve a dor sem amarrar a skill.
+- Documentacao de framework copiada envelhece (o Laravel lanca versao toda semana); link oficial com regra de conferencia nao.
+- Framework sozinho nao garante projeto que nao quebra nem seguro: por isso a analise termina sempre exigindo teste real. A conferencia dos links mostrou ainda que o "Agent Kit" da Laravel serve para construir agentes, nao para guiar o agente que escreve o projeto; o guia de codigo em PHP e o Laravel Boost.
+
+### Impacto
+
+- Skill 2.16.0, bloco core com tres linhas novas em "Como Trabalhar"; projeto existente recebe a regra pelo fluxo normal de atualizacao do bloco, com confirmacao.
+- Para adicionar outro framework (Rails, Django, Next.js): um arquivo novo em `references/frameworks/` com as sete secoes; `stack.md` nao muda.
+- Detalhe e decisoes locais (DEC-001 a DEC-010) em `docs/specs/0009-analise-de-stack.md`. DEC-010 (Laravel PHP como variante padrao sem preferencia nem requisito em contrario) e proposta do agente, a ratificar pelo usuario.
+
 ## 2026-10-21 - Validador avisa corrida incompleta so quando uma entrada de CONSENSUS.md aponta para ela
 
 ### Decisao

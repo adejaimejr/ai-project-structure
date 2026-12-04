@@ -41,6 +41,43 @@ As entradas mais antigas foram rotacionadas para `docs/archive/SESSIONS-2026.md`
 - Motivo: 
 ```
 
+
+## 2026-12-04 - Claude Sonnet 5.5 (spec 0009: analise de stack opcional e regra de reaproveitar, skill 2.16.0)
+
+### Objetivo
+
+- Depois do consenso sobre Laravel (4 a 0 contra tornar Laravel padrao), implementar a decisao do usuario: analise de stack opcional caso a caso, com Laravel como candidato principal, e a regra agnostica de reaproveitar antes de criar no bloco core.
+
+### O Que Foi Feito
+
+- Spec 0009 (T-112 a T-116). `references/stack.md`, `references/frameworks/README.md` (formato de sete secoes) e `references/frameworks/laravel.md` (links oficiais de PHP, Go e Rust abertos com curl; so links e instrucoes). Pergunta 6, passo 6b e rota "Analisar A Stack" no `SKILL.md`. Tres linhas novas em "Como Trabalhar" do core (template e raiz). Bump 2.16.0, etapa `verificar_frameworks`, evals 15 e 16, README e CHANGELOG da skill. Consenso de Laravel `resolvido`, decisao em `DECISIONS.md`.
+- Ajustes do usuario recebidos no meio do trabalho e aplicados: sem beta como risco nem aviso de maturidade; `references/frameworks/` com `laravel.md` como primeiro framework; Laravel principal para app web e API, alternativas so em uma linha.
+- Achado: o "Agent Kit" da Laravel e um starter kit para construir agentes de IA (Converse), nao um guia de codigo; o guia de codigo em PHP e o Laravel Boost. Esta separado em `laravel.md` (DEC-006 da spec).
+- Achado: o teste I2 do adaptador Cloudroom chamava o `room-cli` real porque o `BASH_ENV` da sandbox reinsere `/usr/local/bin` no PATH; cada rodada do verificador abria uma thread paga "loop T-019" (tres chegaram aqui como mensagens). Consertado em `evals/test_cloudroom_agente.py`; 56/56. Eram a causa do verificador em 89/91 no inicio.
+- `docs/CONSENSUS.md` rotacionado (aviso de 4 entradas e 33KB): as duas de T-083 foram para `docs/archive/CONSENSUS-2026.md`.
+
+### Arquivos Criados Ou Alterados
+
+- Skill: `SKILL.md`, `CHANGELOG.md`, `README.md`, `references/stack.md` (novo), `references/frameworks/README.md` e `laravel.md` (novos), `assets/AGENTS.md`, os tres partials, `evals/evals.json`, `evals/verify_repository.py`, `evals/test_cloudroom_agente.py`, `evals/portao_t112.py` a `portao_t115.py` (novos).
+- Projeto: `AGENTS.md` (core e marcadores), `docs/specs/0009-analise-de-stack.md` (novo), `docs/TASKS.md`, `docs/DECISIONS.md`, `docs/CONSENSUS.md`, `docs/CHANGELOG.md`, `docs/MEMORY.md`, `docs/PROJECT_CONTEXT.md`, `docs/SESSION.md`, `docs/archive/CONSENSUS-2026.md`, `docs/archive/README.md`.
+
+### Decisoes Tomadas
+
+- Do usuario (2026-12-04): analise opcional caso a caso, um framework hoje com caminho para outros, sem beta como risco. Do agente, a ratificar: DEC-010 (Laravel PHP como variante recomendada sem preferencia nem requisito em contrario).
+
+### Aprendizados Para MEMORY.md
+
+- Promovido (Armadilha): `BASH_ENV` do Cloudroom desfaz PATH saneado em teste que esconde o `room-cli` real.
+
+### Pendencias
+
+- T-116: PR, tag `v2.16.0` e Release (sem push nesta thread). Ratificar DEC-010 e passar a spec 0009 para `Concluida`. Os portoes T-112 a T-114 foram escritos depois do conteudo (o escopo mudou no meio); a leitura de `stack.md` por outro modelo continua julgamento humano.
+
+### Proximo Passo Recomendado
+
+- Agente sugerido: Claude Opus 5.5 no chat, para o PR da T-116 (CI em Linux e macOS, tag e Release) e para pedir a leitura de `stack.md` por outro modelo.
+- Motivo: o fluxo de PR, tag e Release depende do `gh` e da ordem do usuario; qualquer agente serve se tiver contexto suficiente.
+
 ## 2026-10-21 - Claude Opus 5.5 (conferencia final do GitHub depois da 2.15.0)
 
 ### Objetivo

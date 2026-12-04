@@ -17,7 +17,8 @@ ai-project-structure/
 │   ├── partials/       # blocos de insercao specs, loop e github (nunca copiados ao projeto)
 │   ├── github/         # modulo opcional github: en/ e pt-BR/, copiados so quando ativado
 │   └── docs/...        # inclui docs/specs/README.md (modulo opcional)
-├── references/         # fluxos detalhados: atualizacao.md, specs.md, loop.md, consenso.md, github.md
+├── references/         # fluxos detalhados: atualizacao.md, specs.md, loop.md, consenso.md, github.md, cloudroom.md, stack.md
+│   └── frameworks/     # frameworks suportados pela analise de stack: README.md (formato) e laravel.md
 ├── scripts/
 │   ├── validate_structure.py   # validador (Python 3, so stdlib)
 │   ├── loop.sh                 # modulo de loop: orquestra uma rodada
@@ -194,6 +195,15 @@ copia a camada GitHub de `assets/github/` (comunidade em `docs/`, templates de i
 `dependabot.yml`, `ci.yml`) na lingua escolhida e insere o bloco `github` em `AGENTS.md`.
 Nunca ativa sem resposta explicita e nunca roda `gh`: o passo a passo, o checklist de
 configuracao do repositorio e o fluxo de versao estao em `references/github.md`.
+
+## Analise de stack (opcional)
+
+Responda "sim" na pergunta 6 do scaffold ou peca "analisa a stack" em projeto existente. A skill
+conversa com voce, avalia a stack com criterios explicitos e registra a decisao em `docs/DECISIONS.md`,
+`docs/STACK.md` e `docs/QUALITY.md`, sempre com um comando de teste real. Laravel e o candidato
+principal para app web e API; o roteiro esta em `references/stack.md` e cada framework suportado e um
+arquivo de `references/frameworks/` (formato em `references/frameworks/README.md`). Nao e modulo ativo e nao
+instala nada sem o seu sim.
 
 ## Versionamento
 

@@ -2,6 +2,39 @@
 
 Historico de versoes da skill. A versao canonica vive no frontmatter do `SKILL.md`.
 
+## 2.16.0 - 2026-12-04
+
+Bump que leva a analise de stack opcional (spec 0009) e uma regra agnostica no bloco core.
+Marcadores `core`, `specs`, `loop` e `github` em v2.16.0. Portoes: `evals/portao_t112.py`,
+`evals/portao_t113.py` e `evals/portao_t114.py`.
+
+- Bloco core, secao "Como Trabalhar": tres linhas novas (texto aprovado no consenso de 2026-12-04).
+  Antes de criar infraestrutura (autenticacao, autorizacao, ORM, migrations, cache, storage, filas,
+  e-mail, notificacoes, agendamento, testes), conferir `docs/STACK.md` e a documentacao oficial da versao
+  usada e usar o recurso nativo; guias e agent skills oficiais da stack mandam em codigo e API, e o
+  `AGENTS.md` em processo, memoria e verificacao; implementacao propria ou dependencia nova so com a
+  lacuna explicada, confirmacao do usuario e registro em `docs/DECISIONS.md`; nunca criptografia, hash de
+  senha ou sessao a mao. Projeto que atualizar o bloco recebe essas linhas pelo fluxo normal de
+  `references/atualizacao.md`, com confirmacao.
+- `SKILL.md`: pergunta 6 na entrevista ("Analisar a stack do projeto?"). Recomendada so quando o projeto
+  ainda nao tem stack definida ou e app web; "Avançar" ou silencio nao ativam. Passo 6b do scaffold e rota
+  curta "Analisar A Stack" para projeto existente ("analisa a stack").
+- `references/stack.md`: roteiro da analise (perguntas numeradas com a regra "Nunca Inferir", triagem por
+  tipo de projeto, criterios explicitos, recomendacao com alternativas em uma linha, registro em
+  `DECISIONS.md`, `STACK.md` e `QUALITY.md`). Laravel e o candidato principal para app web e API; CLI,
+  biblioteca, docs e script recebem "nao se aplica"; projeto existente em outra stack nao migra por padrao.
+  A analise sempre termina com um comando de teste real em `QUALITY.md` e tarefas com `(verifica: ...)`.
+- `references/frameworks/`: pasta dos frameworks suportados, lida pelo `stack.md`. `README.md` define o
+  formato fixo de sete secoes e como adicionar outro framework; `laravel.md` e o primeiro, com links
+  oficiais de Laravel PHP, Go e Rust (documentacao, releases, seguranca, repositorios), regra de conferir a
+  versao instalada e a atual nos links, recursos nativos a reaproveitar, Laravel Boost e as skills que
+  Go e Rust trazem, linhas para `STACK.md` e `QUALITY.md` e a escolha entre variantes. Sem documentacao
+  copiada e sem numero de versao fixo.
+- `evals/verify_repository.py`: etapa `verificar_frameworks`. `evals/evals.json`: evals 15 e 16.
+- Conserto em `evals/test_cloudroom_agente.py` (nao distribuido): o `BASH_ENV` do Cloudroom reinseria
+  `/usr/local/bin` no PATH do `bash` e o cenario I2 ("sem room-cli") chamava o `room-cli` real, abrindo
+  uma thread paga a cada rodada do verificador. O teste agora remove `BASH_ENV` e `ENV` do ambiente.
+
 ## 2.15.0 - 2026-10-21
 
 Bump que leva o adaptador Cloudroom (spec 0008). Marcadores `core`, `specs`, `loop` e `github`

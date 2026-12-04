@@ -148,172 +148,6 @@ Rodada verde e ausencia de objecao, nao prova de que funciona. Modelos que leem 
 
 As entradas anteriores a 2026-09-03 (e as duas rodadas de P-7/P-8 e P-9 da spec 0006, que continuam `aberto` aguardando calibragem do usuario em T-053) foram rotacionadas para `docs/archive/CONSENSUS-2026.md`. Abaixo ficam os dois achados mais recentes da revalidacao adversarial de 2026-09-03 (REVAL-6 e REVAL-7). A entrada REVAL-5 (fluxos de scaffold, atualizacao e specs), unica que fechou `resolvido` sem defeito, foi rotacionada no mesmo dia para `docs/archive/CONSENSUS-2026.md` por tamanho; REVAL-1 a REVAL-4, todas `resolvido`, foram rotacionadas para o mesmo arquivo em 2026-10-21, antes da bancada real da automacao do consenso (T-083), porque o arquivo estava a poucos bytes do teto de 30KB.
 
-## 2026-10-21 - Diretorio de corrida incompleto em docs/consensus/ (T-083)
-
-**Status:** arquivado
-
-**Proximo passo:** nenhum; arquivada pelo usuario em 2026-10-21 no chat, sobre proposta do Opus: falha de ambiente, refeita na entrada seguinte.
-
-**Metodo:** pareceres-independentes
-
-**Exposicao previa a outras posicoes:** nao
-
-**Rodada:** 1 de 1
-
-**Origem:** automacao
-
-**Manifesto:** docs/consensus/2026-10-21-043054-debate/manifesto.json
-
-**Participantes:** codex, sol
-
-**Falhas:** nenhuma
-
-### Contexto
-
-- Modo: debate
-- Rodada: 1 de 1
-- N: 2
-- Data: 2026-10-21
-- Manifesto: docs/consensus/2026-10-21-043054-debate/manifesto.json
-
-### Pergunta Ou Decisao
-
-> O que o validador (scripts/validate_structure.py) deve fazer com um diretorio de corrida incompleto em docs/consensus/ (manifesto com status em-andamento ou interrompida, participante sem stdout.txt, ou pasta sem manifesto.json)? Opcoes em jogo: ignorar por completo (como hoje), avisar so quando uma entrada de docs/CONSENSUS.md aponta para ele, ou avisar sempre que existir. Considere a DEC-009 da spec 0006 (bruto e manifesto moram no repositorio desde o inicio; retomada so por comando explicito) e o custo de falso positivo numa rodada legitimamente em andamento. Leia o codigo do validador e do consenso.py na copia antes de responder.
-
-### Posicao De codex
-
-> O validador deve avisar somente quando uma entrada de `docs/CONSENSUS.md` apontar para o diretório incompleto.
-> 
-> Isso preserva a DEC-009: o material bruto e o manifesto podem existir no repositório desde o início, e uma corrida só é retomada por comando explícito. Portanto, uma pasta isolada, inclusive com manifesto `em-andamento`, `interrompida`, participante sem `stdout.txt` ou sem manifesto, não prova corrupção nem exige intervenção.
-> 
-> Já uma referência em `CONSENSUS.md` transforma aquele diretório em evidência declarada de uma rodada. Nesse caso, a incompletude quebra a rastreabilidade e o aviso é apropriado.
-> 
-> Avisar sempre criaria falso positivo durante uma rodada legítima em andamento. Ignorar sempre permitiria referências documentais quebradas sem detecção.
-
-### Posicao De sol
-
-> Não consegui ler a cópia: as tentativas de acesso falharam antes de executar os comandos, com `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`.
-> 
-> Sem ler `scripts/validate_structure.py`, `consenso.py` e a DEC-009 completa, não tenho base para emitir o parecer solicitado. Escolher uma opção agora contrariaria sua exigência de leitura e a regra “Nunca Inferir”.
-> 
-> É necessário restabelecer o acesso à cópia ou fornecer o conteúdo desses arquivos. Nenhum arquivo foi alterado.
-
-### Pontos De Acordo
-
-- Nenhum julgavel: so um participante leu o codigo. O sandbox read-only do Codex (bubblewrap) nao roda no container Cloudroom; o `sol` recusou por nao conseguir ler a copia, e o `codex` opinou sem nenhum comando executado no stderr (Armadilha em `docs/MEMORY.md`).
-
-### Riscos E Tradeoffs
-
-- Tratar esta rodada como segunda opiniao seria consenso de um modelo so, e ainda sem leitura do repositorio. O portao de T-083 passou nela por 3 bytes e foi endurecido para exigir comando executado por participante.
-
-### Consenso Final
-
-- Nenhum. Rodada arquivada como falha de ambiente; a pergunta foi refeita em `-s danger-full-access` na entrada seguinte, que e a que vale.
-
-### Decisao Para Registrar Em DECISIONS.md
-
-- Nenhuma.
-
-## 2026-10-21 - Diretorio de corrida incompleto em docs/consensus/ (T-083, segunda rodada 1 cega, sandbox sem bubblewrap)
-
-**Status:** resolvido
-
-**Proximo passo:** nenhum; ratificado pelo usuario em 2026-10-21 no chat, sobre texto redigido pelo Opus (coordenador, nao participante). Trabalho em T-104.
-
-**Metodo:** pareceres-independentes
-
-**Exposicao previa a outras posicoes:** nao
-
-**Rodada:** 1 de 1
-
-**Origem:** automacao
-
-**Manifesto:** docs/consensus/2026-10-21-114042-debate/manifesto.json
-
-**Participantes:** codex, sol
-
-**Falhas:** nenhuma
-
-### Contexto
-
-- Modo: debate
-- Rodada: 1 de 1
-- N: 2
-- Data: 2026-10-21
-- Manifesto: docs/consensus/2026-10-21-114042-debate/manifesto.json
-
-### Pergunta Ou Decisao
-
-> O que o validador (scripts/validate_structure.py) deve fazer com um diretorio de corrida incompleto em docs/consensus/ (manifesto com status em-andamento ou interrompida, participante sem stdout.txt, ou pasta sem manifesto.json)? Opcoes em jogo: ignorar por completo (como hoje), avisar so quando uma entrada de docs/CONSENSUS.md aponta para ele, ou avisar sempre que existir. Considere a DEC-009 da spec 0006 (bruto e manifesto moram no repositorio desde o inicio; retomada so por comando explicito) e o custo de falso positivo numa rodada legitimamente em andamento. Leia o codigo do validador e do consenso.py na copia antes de responder.
-
-### Posicao De codex
-
-> Minha posição: avisar somente quando `docs/CONSENSUS.md` apontar para a corrida.
-> 
-> DEC-009 torna diretórios incompletos um estado normal: o manifesto nasce como `em-andamento`, o bruto é salvo antes da minuta e uma interrupção preserva esse material no repositório sem alterar `CONSENSUS.md`. Avisar sempre transformaria uma rodada legítima em andamento em falso positivo, inclusive se alguém rodar o validador durante a execução.
-> 
-> O escopo correto é a integridade de uma alegação publicada:
-> 
-> - Sem ponte em `CONSENSUS.md`: ignorar pasta sem manifesto, manifesto não concluído e participante sem `stdout.txt`. O `consenso.py retomar` é o mecanismo explícito para inspecionar e continuar esse estado.
-> - Com ponte em `**Manifesto:**`: avisar se o manifesto não existe, não pode ser lido, não tem `status: concluida`, ou se um participante registrado como artefato da rodada não tem o `stdout.txt` esperado. Uma entrada publicada jamais deveria apontar para corrida ainda em curso, pois o script só escreve a minuta no fim e só marca `concluida` depois dela.
-> - Severidade: AVISO, bloqueante apenas em `--strict`, coerente com os checks opt-in de `**Origem:**` da DEC-007.
-> 
-> Hoje o validador já segue parcialmente esse limite: só verifica se o caminho de manifesto citado resolve. Ele não varre `docs/consensus/` nem interpreta o conteúdo do manifesto. Eu estenderia essa verificação vinculada, sem adicionar uma varredura global do sidecar.
-
-### Posicao De sol
-
-> Minha recomendação é **avisar somente quando uma entrada automatizada de `docs/CONSENSUS.md` aponta para a corrida incompleta**, preservando o opt-in por `**Origem:**`. O diagnóstico deve ser AVISO, coerente com a DEC-007.
-> 
-> A DEC-009 torna a existência de material incompleto no repositório um estado previsto. Ela não exige que toda corrida seja retomada ou publicada. Avisar sempre transformaria uma execução legítima, ou uma interrupção preservada corretamente, em falha de `--strict`.
-> 
-> O código confirma essa distinção:
-> 
-> - `abrir_rodada()` cria a pasta antes da gravação do manifesto. Existe uma janela legítima com pasta sem `manifesto.json`.
-> - `_rodar_debate()` grava o manifesto como `em-andamento` antes de executar os agentes. Os arquivos `stdout.txt` aparecem conforme cada participante termina.
-> - Uma interrupção pode deixar participantes sem registro nem stdout, deliberadamente. `_retomar()` identifica esses participantes e só os chama mediante comando explícito.
-> - `fechar_debate()` publica a minuta antes de selar o manifesto como `concluida`.
-> 
-> Esses comportamentos estão em [consenso.py](/tmp/consenso-5emyxgmf/projeto/docs/skills/ai-project-structure/scripts/consenso.py:385). Portanto, incompletude isolada não comprova defeito.
-> 
-> Eu adotaria esta regra:
-> 
-> | Situação | Comportamento |
-> |---|---|
-> | Corrida sem referência em entrada automatizada | Não emitir diagnóstico de incompletude |
-> | Entrada aponta para manifesto ausente | AVISO, como já ocorre |
-> | Entrada aponta para manifesto ilegível ou com status `em-andamento` ou `interrompida` | AVISO de proveniência incompleta |
-> | Entrada aponta para corrida cujo bruto esperado está ausente | AVISO, identificando corrida e participante |
-> | Stdout existe, mas está vazio por falha registrada | Não considerar incompleto apenas pelo tamanho |
-> 
-> Hoje, [check_consensus_origem()](/tmp/consenso-5emyxgmf/projeto/docs/skills/ai-project-structure/scripts/validate_structure.py:572) verifica a existência do manifesto, mas explicitamente não examina seu conteúdo. Assim, **a opção intermediária exige ampliar a verificação**: um manifesto existente pode esconder status incompleto ou ausência do bruto. Ignorar esses problemas mesmo depois da publicação enfraquece a ponte de proveniência da DEC-008.
-> 
-> Há uma ressalva de concorrência: como a minuta e o manifesto são gravados separadamente, o validador pode observar a entrada recém-publicada antes do status `concluida`. O aviso deve descrever o estado observado, sem afirmar corrupção ou abandono. Uma nova validação após o encerramento resolve essa janela. Eu não acrescentaria heurísticas de idade ou existência do lock: o lock é por projeto e pode ficar órfão.
-> 
-> O custo aceito dessa escolha é deixar corridas interrompidas sem referência fora do diagnóstico padrão. Se houver necessidade de descobrir material esquecido, isso cabe numa inspeção explícita de corridas pendentes. Não deve impor a obrigação de retomar, apagar ou publicar material para obter validação verde.
-> 
-> O validador também não deve retomar corridas, limpar locks ou reparar artefatos. A DEC-009 reserva a retomada ao comando humano explícito.
-
-### Pontos De Acordo
-
-- Os dois, sem se ver: avisar so quando uma entrada de `docs/CONSENSUS.md` aponta para a corrida pelo `**Manifesto:**`; corrida sem referencia nao gera diagnostico, porque a DEC-009 da spec 0006 faz de material incompleto no repositorio um estado previsto.
-- Severidade AVISO, bloqueante so em `--strict`, coerente com os checks opt-in de `**Origem:**` (DEC-007 da spec 0006).
-- O check atual so confere se o manifesto citado existe; o conserto e estender esse check vinculado (status do manifesto e bruto do participante), sem varredura global de `docs/consensus/`.
-- O validador nao retoma, nao limpa lock e nao repara artefato: retomada e por comando explicito.
-
-### Riscos E Tradeoffs
-
-- Janela de concorrencia (levantada so pelo `sol`): `fechar_debate()` publica a minuta antes de selar o manifesto como `concluida`, entao uma validacao no meio pode ver entrada nova com manifesto `em-andamento`. O aviso descreve o estado observado, sem afirmar corrupcao; validar de novo depois do fim resolve. Heuristica por idade ou por lock foi recusada (o lock e por projeto e pode ficar orfao).
-- Custo aceito: corrida interrompida e nunca publicada fica fora do diagnostico padrao. Achar material esquecido cabe numa inspecao explicita, nao no validador.
-- `stdout.txt` vazio por falha registrada no manifesto nao conta como bruto ausente.
-
-### Consenso Final
-
-- AVISO de proveniencia incompleta quando uma entrada com `**Origem:** automacao` aponta para manifesto ilegivel, com status diferente de `concluida`, ou com participante registrado sem `stdout.txt`; nada para corrida sem referencia. Convergencia forte: rodada cega, dois participantes com 6 e 15 comandos executados.
-
-### Decisao Para Registrar Em DECISIONS.md
-
-- Copiada em 2026-10-21: "Validador avisa corrida incompleta so quando uma entrada de CONSENSUS.md aponta para ela".
-
 ## 2026-10-21 - Spec 0008, P-2 e P-3: adaptador Cloudroom e isolamento por copia (rodada 1 cega)
 
 **Status:** resolvido
@@ -452,9 +286,7 @@ As entradas anteriores a 2026-09-03 (e as duas rodadas de P-7/P-8 e P-9 da spec 
 
 ## 2026-12-04 - Laravel Rust, Laravel Go e Laravel como padrao do ai-project-structure
 
-**Status:** aberto
-
-**Proximo passo:** o usuario decide se a regra "Reaproveitar Antes De Criar" entra no `AGENTS.md` padrao da skill (bloco core, nova versao). Dono: usuario.
+**Status:** resolvido
 
 **Metodo:** debate-aberto
 
@@ -508,4 +340,4 @@ As entradas anteriores a 2026-09-03 (e as duas rodadas de P-7/P-8 e P-9 da spec 
 
 ### Decisao Para Registrar Em DECISIONS.md
 
-- Pendente da aprovacao do usuario.
+- Decidido pelo usuario em 2026-12-04, depois do debate (copiada para `docs/DECISIONS.md`): entregar a documentacao e pedir que a IA analise e converse com o usuario para decidir caso a caso se usa Laravel; opcional, com analise de cada caso; com documentacao e links de referencia para o agente conferir versoes novas. A regra de reaproveitamento do "Consenso Final" entra no bloco core (skill 2.16.0). Implementado pela spec `docs/specs/0009-analise-de-stack.md`. Ajustes do usuario no escopo: sem aviso de maturidade nem beta como risco; `references/frameworks/` com `laravel.md` como primeiro framework e caminho pronto para outros; Laravel candidato principal para app web e API.

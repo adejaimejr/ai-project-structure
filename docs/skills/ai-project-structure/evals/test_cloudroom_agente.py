@@ -35,6 +35,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+# Na sandbox do Cloudroom o BASH_ENV reinsere /usr/local/bin (onde mora o room-cli real, que abre
+# thread paga) no PATH de todo bash nao interativo, desfazendo o PATH saneado. Sem isto o cenario
+# I2 ("sem room-cli") chamava o real e abria um filho "loop T-019" a cada rodada.
+os.environ.pop("BASH_ENV", None)
+os.environ.pop("ENV", None)
 
 EVALS = Path(__file__).resolve().parent
 sys.path.insert(0, str(EVALS))
